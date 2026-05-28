@@ -6,9 +6,21 @@ Cheap: one md5 per tool call.
 
 ## Install
 
-### Global (apply to every opencode session)
+### Quick install (global, copy-paste)
 
-Edit `~/.config/opencode/opencode.json` (or `opencode.jsonc`):
+Adds the plugin to `~/.config/opencode/opencode.json` idempotently. Requires `jq`.
+
+```bash
+mkdir -p ~/.config/opencode && \
+F=~/.config/opencode/opencode.json && \
+[ -f "$F" ] || echo '{"$schema":"https://opencode.ai/config.json"}' > "$F" && \
+tmp=$(mktemp) && jq '.plugin = ((.plugin // []) + ["github:Eri9523/opencode-plugin-anti-loop"] | unique)' "$F" > "$tmp" && mv "$tmp" "$F" && \
+echo "Installed. Restart opencode."
+```
+
+### Manual (global)
+
+Edit `~/.config/opencode/opencode.json`:
 
 ```json
 {
@@ -17,11 +29,11 @@ Edit `~/.config/opencode/opencode.json` (or `opencode.jsonc`):
 }
 ```
 
-If the file already has a `plugin` array, just add the entry to it. Restart opencode after editing.
+Restart opencode after editing.
 
 ### Per-project
 
-Same key in the project's `opencode.json` / `opencode.jsonc`. Project config merges with global, so you can mix and match.
+Same key in the project's `opencode.json` / `opencode.jsonc`. Project config merges with global.
 
 ### Pin to a version
 
