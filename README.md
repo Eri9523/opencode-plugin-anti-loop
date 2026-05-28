@@ -6,15 +6,32 @@ Cheap: one md5 per tool call.
 
 ## Install
 
-In your project's `opencode.json` / `opencode.jsonc`:
+### Global (apply to every opencode session)
+
+Edit `~/.config/opencode/opencode.json` (or `opencode.jsonc`):
 
 ```json
 {
+  "$schema": "https://opencode.ai/config.json",
   "plugin": ["github:Eri9523/opencode-plugin-anti-loop"]
 }
 ```
 
-Or locally during development, drop the file into your project's `plugin/` directory.
+If the file already has a `plugin` array, just add the entry to it. Restart opencode after editing.
+
+### Per-project
+
+Same key in the project's `opencode.json` / `opencode.jsonc`. Project config merges with global, so you can mix and match.
+
+### Pin to a version
+
+```json
+{ "plugin": ["github:Eri9523/opencode-plugin-anti-loop#v0.1.0"] }
+```
+
+### Local development
+
+Drop `src/index.ts` (or a symlink) into the project's `plugin/` directory and opencode will load it directly.
 
 ## How it works
 
