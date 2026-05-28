@@ -1,0 +1,38 @@
+{
+  "name": "opencode-plugin-anti-loop",
+  "version": "0.1.0",
+  "description": "Aborts identical back-to-back tool calls in opencode to break model loops",
+  "author": "Eri9523 <sergicrh@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Eri9523/opencode-plugin-anti-loop.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Eri9523/opencode-plugin-anti-loop/issues"
+  },
+  "homepage": "https://github.com/Eri9523/opencode-plugin-anti-loop#readme",
+  "type": "module",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@opencode-ai/plugin": "*"
+  },
+  "devDependencies": {
+    "@opencode-ai/plugin": "^0.16.0",
+    "typescript": "^5.6.0"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "anti-loop"
+  ],
+  "license": "MIT"
+}
