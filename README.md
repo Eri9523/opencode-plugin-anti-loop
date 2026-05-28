@@ -1,5 +1,7 @@
 # opencode-plugin-anti-loop
 
+![Anti-loop plugin demo](image.png)
+
 Detects when opencode issues the **exact same tool call twice in a row** (same tool name + same arguments) and aborts the second call with an explicit instruction to change strategy.
 
 Cheap: one md5 per tool call.
